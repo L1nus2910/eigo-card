@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head>
+<head><script>try{document.documentElement.dataset.theme=localStorage.getItem('tq-theme')||'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>短答 理論問題集</title>
@@ -87,7 +87,7 @@ nav.bot .pill{flex:1}
 <script type="application/json" id="hmap">{"財務会計論(理論)": {"1": [1], "2": [2], "3": [3], "4": [4], "5": [5], "6": [6], "7": [7], "8": [8], "9": [9], "10": [10]}, "監査論": {"監査総論": [2], "監査基準論": [3], "財務諸表監査の全体像": [3], "監査実施論総論": [4], "確認": [4], "分析的手続": [5], "内部統制": [5], "重要な虚偽表示リスクの識別と評価": [6], "評価したリスクに対応する監査人の手続": [6, 7], "特別な検討を必要とするリスク": [7], "監査の計画及び実施における重要性": [7], "監査の過程で識別した虚偽表示の評価": [8], "監査サンプリング": [8], "リスク・アプローチ監査総論": [5]}}</script>
 </head>
 <body>
-<header class="g"><h1 id="ttl">短答 理論問題集</h1><button class="pill" id="back" hidden>一覧へ</button></header>
+<header class="g"><h1 id="ttl">短答 理論問題集</h1><button class="pill" id="thm" aria-label="表示の切り替え">🌙</button><button class="pill" id="back" hidden>一覧へ</button></header>
 <main id="m"><p class="empty">読み込み中…</p></main>
 <nav class="bot g" id="bot" hidden></nav>
 <script>
@@ -243,6 +243,9 @@ function setLast(c){const q=Qs[qi];const r={...(rec(q.id)||{})};r.h=(r.h||'').sl
 function nav(){const b=$('#bot');b.hidden=false;b.innerHTML=`<button class="pill" id="pv" ${qi?'':'disabled'}>← 前</button><button class="pill" id="nx" aria-pressed="${shown}">${qi+1<Qs.length?'次へ →':'おわり'}</button>`;
 $('#pv').onclick=()=>{qi--;quiz()};$('#nx').onclick=()=>{qi++;qi<Qs.length?quiz():home()}}
 $('#back').onclick=()=>home();
+const thb=$('#thm');const thset=t=>{document.documentElement.dataset.theme=t;thb.textContent=t==='dark'?'☀️':'🌙';try{localStorage.setItem('tq-theme',t)}catch(e){}};
+thset(document.documentElement.dataset.theme==='dark'?'dark':'light');thb.onclick=()=>thset(document.documentElement.dataset.theme==='dark'?'light':'dark');
+new MutationObserver(()=>{let t='light';try{t=localStorage.getItem('tq-theme')||'light'}catch(e){}if(document.documentElement.dataset.theme!==t)document.documentElement.dataset.theme=t}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 addEventListener('keydown',e=>{if(view!=='quiz')return;if(e.key==='ArrowRight')$('#nx')?.click();if(e.key==='ArrowLeft')$('#pv')?.click();if(!shown&&(e.key==='o'||e.key==='1'))answer('正しい');if(!shown&&(e.key==='x'||e.key==='2'))answer('誤り')});
 home();
 }
