@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>短答 理論問題集</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="../icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex">
+<meta name="claude:search" content="公認会計士短答式の理論科目の問題集を、教材の問題文と解説のままスマホで解くための個人用アプリ。科目・章・重要度で絞り込み、正しい／誤りで答えて記録が残る。淡いガラス風のカードに問題が1問ずつ表示される一問一答形式のドリル。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--gl-base:light-dark(#eef0fb,#0b0e1f);--gl:light-dark(rgba(255,255,255,.55),rgba(40,46,90,.5));--gl-hi:light-dark(rgba(255,255,255,.8),rgba(56,64,118,.62));--gl-bd:light-dark(rgba(255,255,255,.92),rgba(255,255,255,.14));--ink:light-dark(#171c38,#eef0ff);--mute:light-dark(#596084,#a9b0d6);--acc:light-dark(#4152e8,#9aa6ff);--acc2:light-dark(#7b5cff,#c3a8ff);--sh:light-dark(rgba(55,65,140,.2),rgba(0,0,0,.5));--sheen:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.09));--in:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.2));--line:light-dark(rgba(23,28,56,.1),rgba(255,255,255,.12));--ok:light-dark(#0f8a5f,#5fe0a8);--ng:light-dark(#d23c4b,#ff8a96);--blur:blur(22px) saturate(180%);--pa:light-dark(#fff,rgba(20,24,52,.86))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--gl-base);min-height:100%}
+body{margin:0;color:var(--ink);font:16px/1.7 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%;padding-bottom:env(safe-area-inset-bottom)}
+body::after{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;background:radial-gradient(36% 30% at 20% 22%,light-dark(#cbb8ff,#3a2b8c) 0%,transparent 70%),radial-gradient(32% 28% at 80% 16%,light-dark(#a6dbff,#16407c) 0%,transparent 70%),radial-gradient(38% 32% at 72% 80%,light-dark(#ffcde7,#5b2251) 0%,transparent 70%),radial-gradient(34% 28% at 24% 82%,light-dark(#c2f2df,#124a45) 0%,transparent 70%)}
+.g{background:linear-gradient(160deg,var(--sheen) 0%,transparent 42%),var(--gl);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--gl-bd);box-shadow:0 14px 34px -14px var(--sh),inset 0 1px 0 var(--in);border-radius:20px}
+header{position:sticky;top:0;z-index:5;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;display:flex;align-items:center;gap:10px;border-radius:0 0 20px 20px}
+h1{margin:0;font:700 19px/1.2 "Zen Maru Gothic",sans-serif;flex:1;background:linear-gradient(135deg,var(--acc2),var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+.pill{border:1px solid var(--gl-bd);background:var(--gl-hi);border-radius:999px;padding:8px 14px;min-height:40px;font-weight:700;color:var(--acc);box-shadow:inset 0 1px 0 var(--in)}
+.pill[aria-pressed=true]{background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;border-color:transparent}
+main{max-width:760px;margin:0 auto;padding:12px 12px 120px}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:6px;margin-bottom:12px}
+.tabs button{border:0;background:none;border-radius:14px;padding:10px 2px;font-weight:700;color:var(--mute);font-size:14px}
+.tabs button[aria-pressed=true]{background:var(--gl-hi);color:var(--acc);box-shadow:0 6px 16px -8px var(--sh)}
+.sum{padding:16px;margin-bottom:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.sum b{display:block;font:700 26px/1.1 "Zen Maru Gothic";color:var(--acc)}.sum span{font-size:12px;color:var(--mute)}
+.filt{padding:12px;margin-bottom:12px;display:grid;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.row>small{color:var(--mute);width:4.5em;font-size:13px}
+.ch{margin-bottom:10px;overflow:hidden}
+.chh{display:flex;align-items:center;gap:10px;padding:13px 14px;width:100%;border:0;background:none;text-align:left}
+.chh .t{flex:1;font-weight:700;font-size:15px;line-height:1.4}
+.chh .c{font-size:12px;color:var(--mute);white-space:nowrap}
+.bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;display:flex;margin:0 14px 12px}
+.bar i{display:block;height:100%}.bar .o{background:var(--ok)}.bar .x{background:var(--ng)}
+.subs{padding:0 10px 12px;display:grid;gap:6px}
+.sub{display:flex;gap:8px;align-items:center;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--gl-hi);text-align:left;width:100%}
+.sub .t{flex:1;font-size:14px}.sub .c{font-size:12px;color:var(--mute)}
+.go{display:flex;gap:8px;padding:0 10px 12px}.go .pill{flex:1}
+.lnk{font-size:13px;color:var(--acc);text-decoration:none;padding:0 14px 12px;display:inline-block}
+.q{padding:16px;margin-bottom:12px}
+.loc{font-size:12px;color:var(--mute);line-height:1.5;margin-bottom:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tag{font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--gl-hi);border:1px solid var(--line)}
+.tag.A{color:#fff;background:#e0433a;border-color:transparent}.tag.B{color:#fff;background:#ee7a2a;border-color:transparent}.tag.C{color:#fff;background:#7d8597;border-color:transparent}
+.qt{font-size:17px;line-height:1.85;white-space:pre-wrap}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}
+.ans button{border:0;border-radius:18px;padding:16px 8px;font:700 18px "Zen Maru Gothic";color:#fff;min-height:58px}
+.ans .t{background:linear-gradient(150deg,#47c98f,#1c9a64)}.ans .f{background:linear-gradient(150deg,#ff7d8a,#d93a4b)}.ans .r{grid-column:1/-1;background:linear-gradient(135deg,var(--acc2),var(--acc))}
+.res{padding:16px;margin-bottom:12px;border-left:6px solid var(--acc)}
+.res.ok{border-left-color:var(--ok)}.res.ng{border-left-color:var(--ng)}
+.res h2{margin:0 0 4px;font:700 20px "Zen Maru Gothic"}.res.ok h2{color:var(--ok)}.res.ng h2{color:var(--ng)}
+.key{font-weight:700}.ref{font-size:13px;color:var(--mute);margin:4px 0 8px}
+.exp{white-space:pre-wrap;line-height:1.85;font-size:16px}
+.note{font-size:12px;color:var(--mute);margin-top:8px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.orig{margin-top:12px;background:#fff;border-radius:12px;overflow:auto;max-height:70vh}
+.orig img{width:100%;display:block}
+[hidden]{display:none!important}
+nav.bot{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;gap:8px;padding:10px 12px calc(env(safe-area-inset-bottom) + 10px);border-radius:20px 20px 0 0}
+nav.bot .pill{flex:1}
+.empty{padding:24px;text-align:center;color:var(--mute)}
+.st{font-size:12px;color:var(--mute);text-align:center;margin:6px 0 10px}
+.hist{font-family:ui-monospace,monospace;letter-spacing:2px;font-size:13px}
+.pw{padding:14px;margin-bottom:12px}.pwh{display:flex;gap:12px;align-items:center;margin-bottom:8px}.pwh b{display:block;font-size:16px}.pwh small{color:var(--mute);font-size:12px}
+.rk{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;font:900 28px/1 "Zen Maru Gothic",sans-serif;color:#fff;font-style:italic;text-shadow:0 1px 2px rgba(0,0,0,.3)}.rk.sm{width:24px;height:24px;font-size:15px;border-radius:7px}
+.rk-S{background:linear-gradient(135deg,#ff3d7f,#ff9a3d)}.rk-A{background:#e8487a}.rk-B{background:#f08a24}.rk-C{background:#e6b800}.rk-D{background:#7ac143}.rk-E{background:#3aa7d8}.rk-F{background:#6c7bd9}.rk-G{background:#9aa0b4}
+.pr{display:grid;grid-template-columns:5.5em minmax(0,1fr) 26px 2.2em;gap:8px;align-items:center;margin:6px 0;font-size:13px}.pk{font-weight:700}.pv{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.pb{height:12px;border-radius:9px;background:var(--line);overflow:hidden}.pb i{display:block;height:100%;border-radius:9px}
+.pg{padding:14px;margin-bottom:12px}.pg .bar.big{height:10px;margin:8px 0 6px}.pg .cc{margin:0 0 6px}.pg .tags{margin:6px 0 8px}.pg .pill{margin-top:8px;width:100%}
+.rad{padding:10px 14px 14px;margin-bottom:12px}.rad svg{display:block;width:100%;max-width:420px;margin:0 auto}
+.rg{fill:none;stroke:var(--line);stroke-width:1}.rl{font:700 15px "Zen Maru Gothic",sans-serif;fill:var(--ink)}
+.rt{fill:rgba(232,72,122,.28);stroke:#e8487a;stroke-width:2.5}.rc{fill:rgba(65,82,232,.12);stroke:var(--acc);stroke-width:1.5;stroke-dasharray:4 3}.rp{fill:#e8487a}
+.lg{display:flex;gap:16px;justify-content:center;font-size:13px;color:var(--mute)}.lg i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}.lt{background:#e8487a}.lc{border:1.5px dashed var(--acc)}
+.rt-h{font-weight:700;font-size:14px;margin-top:10px}.rlog{margin-top:4px}.rrow{display:grid;grid-template-columns:4.6em minmax(0,1fr) auto 3.6em;gap:8px;align-items:center;font-size:13px;margin:6px 0}.rrow small{grid-column:1/-1;color:var(--mute);margin-top:-4px}
+.duebtn{display:block;width:100%;padding:14px;margin-bottom:12px;font:700 16px/1.2 inherit;color:#fff;background:linear-gradient(135deg,#ff6a3d,#e8487a);border:0;border-radius:18px;text-align:center}
+.chh .t .rk{vertical-align:middle;margin-right:4px}
+.hist .o{color:var(--ok)}.hist .x{color:var(--ng)}.hist .a{color:#d08a00}
+.bar i.a{background:#f0b000}.cc{font-size:12px;color:var(--mute);margin:-6px 14px 10px}
+.self{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.self small{width:100%;color:var(--mute)}
+.tp{margin-top:10px;font-size:14px;font-weight:600}details.ai{margin-top:10px;border-left:3px solid #f0b000;padding:6px 10px}details.ai summary{cursor:pointer;font-size:14px}details.ai div{white-space:pre-wrap;font-size:15px;margin-top:6px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){button{transition:transform .15s}button:active{transform:scale(.97)}}
+</style>
+<script type="application/json" id="hmap">{"財務会計論(理論)": {"1": [1], "2": [2], "3": [3], "4": [4], "5": [5], "6": [6], "7": [7], "8": [8], "9": [9], "10": [10]}, "監査論": {"監査総論": [2], "監査基準論": [3], "財務諸表監査の全体像": [3], "監査実施論総論": [4], "確認": [4], "分析的手続": [5], "内部統制": [5], "重要な虚偽表示リスクの識別と評価": [6], "評価したリスクに対応する監査人の手続": [6, 7], "特別な検討を必要とするリスク": [7], "監査の計画及び実施における重要性": [7], "監査の過程で識別した虚偽表示の評価": [8], "監査サンプリング": [8], "リスク・アプローチ監査総論": [5]}}</script>
+</head>
+<body>
+<header class="g"><h1 id="ttl">短答 理論問題集</h1><button class="pill" id="back" hidden>一覧へ</button></header>
+<main id="m"><p class="empty">読み込み中…</p></main>
+<nav class="bot g" id="bot" hidden></nav>
+<script>
+{
+const SUBJ=[['zairi','財理'],['kanri','管理'],['kansa','監査'],['kigyo','企業法']];
+let HKEY='';const KS='cpaeng-key';const u8=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));let CK=null;
+const hp=()=>new URLSearchParams(location.hash.slice(1));
+async function getKey(){if(CK)return CK;let raw=hp().get('k');if(raw){raw=raw.replace(/-/g,'+').replace(/_/g,'/');raw+='='.repeat((4-raw.length%4)%4)}else{try{raw=localStorage.getItem(KS)}catch(e){}}
+if(!raw)throw new Error('nokey');CK=await crypto.subtle.importKey('raw',u8(raw),'AES-GCM',false,['decrypt']);try{localStorage.setItem(KS,raw)}catch(e){}
+HKEY=raw.replace(/[+]/g,'-').replace(/[/]/g,'_').replace(/=+$/,'');const p=hp();if(!p.get('k')){p.set('k',HKEY);history.replaceState(null,'','#'+p.toString())}return CK}
+async function dec(path){const k=await getKey();const r=await fetch(path);if(!r.ok)throw new Error('fetch');const b=new Uint8Array(await r.arrayBuffer());return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))))}window.__dec=dec;
+const HMAP=JSON.parse(document.getElementById('hmap').textContent);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const ls={g(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const S=Object.assign({subj:'zairi',imp:['A','B'],mode:'all',order:'seq',past:false,open:{}},ls.g('tq-ui',{}));
+const save=()=>ls.s('tq-ui',{subj:S.subj,imp:S.imp,mode:S.mode,order:S.order,past:S.past,open:S.open});
+const DATA={};let REC=ls.g('tq-rec',{});
+const rec=id=>REC[id];
+async function load(k){if(DATA[k])return DATA[k];try{return DATA[k]=await dec('d/'+k+'.bin')}catch(e){if(e.message==='nokey'){$('#m').innerHTML='<div class="g empty">鍵付きのリンクから開いてください。</div>';throw e}return DATA[k]=[]}}
+// ---- sync (GitHub gist) ----
+const GF='tantou-rec.json';let GT=null,GID=null,syncNote='この端末だけに記録中',stimer=null,syncing=false;
+try{GT=hp().get('g')||localStorage.getItem('tq-gt');GID=localStorage.getItem('tq-gid');if(hp().get('g'))localStorage.setItem('tq-gt',GT)}catch(e){}
+const gh=(path,opt={})=>fetch('https://api.github.com'+path,{...opt,headers:{'Authorization':'Bearer '+GT,'Accept':'application/vnd.github+json',...(opt.body?{'Content-Type':'application/json'}:{})},cache:'no-store'});
+function newer(a,b){if(!a)return b;if(!b)return a;const ca=cnt(a),cb=cnt(b);if(ca!==cb)return ca>cb?a:b;return (a.t||0)>=(b.t||0)?a:b}
+function merge(remote){let ch=false;for(const id in remote){const m=newer(REC[id],remote[id]);if(m!==REC[id]){REC[id]=m;ch=true}}return ch}
+async function findGist(){if(GID)return GID;for(let p=1;p<=5;p++){const r=await gh('/gists?per_page=100&page='+p);if(!r.ok)throw new Error('auth');const L=await r.json();const g=L.find(x=>x.files&&x.files[GF]);if(g){GID=g.id;break}if(L.length<100)break}
+if(!GID){const r=await gh('/gists',{method:'POST',body:JSON.stringify({description:'tantou app records',public:false,files:{[GF]:{content:'{}'}}})});if(!r.ok)throw new Error('create');GID=(await r.json()).id}
+try{localStorage.setItem('tq-gid',GID)}catch(e){}return GID}
+async function pull(){const r=await gh('/gists/'+GID);if(!r.ok)throw new Error('get');const g=await r.json();const f=g.files[GF];let txt=f.content;if(f.truncated){txt=await (await fetch(f.raw_url,{cache:'no-store'})).text()}return JSON.parse(txt||'{}')}
+async function sync(){if(!GT||syncing)return;syncing=true;try{await findGist();const remote=await pull();const ch=merge(remote);ls.s('tq-rec',REC);
+const out=JSON.stringify(REC);if(out!==JSON.stringify(remote)){const r=await gh('/gists/'+GID,{method:'PATCH',body:JSON.stringify({files:{[GF]:{content:out}}})});if(!r.ok)throw new Error('save')}
+syncNote='同期済み '+new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});if(ch&&(view==='home'||view==='prog'))home()}catch(e){syncNote=e.message==='auth'?'同期キーが無効です（進捗タブで設定）':'同期できませんでした（この端末に記録中）'}finally{syncing=false;const st=document.querySelector('.st');if(st)st.textContent=syncNote}}
+function put(id,r){REC[id]=r;ls.s('tq-rec',REC);if(!GT)return;clearTimeout(stimer);stimer=setTimeout(sync,4000)}
+if(GT){sync();addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync();else{clearTimeout(stimer);sync()}})}
+function syncPanel(){return `<section class="g pg"><b>記録の同期（GitHub）</b><div class="cc" style="margin:6px 0">${esc(GT?syncNote:'未設定：この端末だけに記録中')}</div>
+${GT?`<button class="pill" id="sylink">ほかの端末用のリンクをコピー</button> <button class="pill" id="syoff">この端末の同期を外す</button><div class="cc" id="symsg"></div>`:`<input id="sytk" type="password" autocomplete="off" placeholder="GitHubのキーを貼り付け" style="width:100%;font-size:16px;padding:10px;border-radius:12px;border:1px solid var(--line);margin:6px 0"><button class="pill" id="syset">同期を始める</button>`}</section>`}
+function bindSync(m){const t=m.querySelector('#syset');if(t)t.onclick=()=>{const v=m.querySelector('#sytk').value.trim();if(!v)return;GT=v;try{localStorage.setItem('tq-gt',GT)}catch(e){}syncNote='同期中…';sync().then(()=>home())};
+const l=m.querySelector('#sylink');if(l)l.onclick=async()=>{const p=new URLSearchParams({k:HKEY,g:GT});const url=location.origin+location.pathname+'#'+p.toString();try{await navigator.clipboard.writeText(url);m.querySelector('#symsg').textContent='コピーしました。iPhone・iPadのSafariで開いてください（このリンクは人に送らないでください）。'}catch(e){m.querySelector('#symsg').textContent=url}};
+const o=m.querySelector('#syoff');if(o)o.onclick=()=>{GT=null;try{localStorage.removeItem('tq-gt')}catch(e){}home()}}
+const BOOK2S={'3271':'zairi','3272':'zairi','3396':'kanri','3924':'kansa','4074':'kansa','3813':'kigyo','3814':'kigyo'};
+// ---- helpers ----
+const chKey=q=>q.v+'|'+q.c;
+const subKey=q=>q.u||q.sec||'';
+const cnt=r=>r?(r.c??(r.h||'').length):0;
+const rhist=r=>r?(r.rh??(cnt(r)===(r.h||'').length?(r.h||''):'')):'';
+function rotlog(list){const L=list.filter(q=>S.imp.includes(q.i));if(!L.length)return[];const out=[];const mx=Math.max(0,...L.map(q=>cnt(rec(q.id))));
+for(let n=1;n<=mx;n++){let d=0,o=0,a=0,x=0,last=0,first=1e9;for(const q of L){const r=rec(q.id);if(cnt(r)>=n){d++;const h=rhist(r),c=h[n-1];if(c==='o')o++;else if(c==='a')a++;else if(c==='x')x++;const dd=r.rd?.[n-1];if(dd){last=Math.max(last,dd);first=Math.min(first,dd)}}}
+out.push({n,d,N:L.length,o,a,x,done:d===L.length,first:first<1e9?first:0,last})}return out}
+const dstr=d=>{if(!d)return'';const t=new Date(d*DAY);return `${t.getUTCMonth()+1}/${t.getUTCDate()}`};
+function rotHTML(list){const lg=rotlog(list);if(!lg.length)return '<div class="cc">まだ回転の記録はありません</div>';
+return `<div class="rlog">${lg.map(r=>{const m=r.o+r.a+r.x;return `<div class="rrow"><b>${r.n}回転目</b><span class="pb"><i style="width:${r.d/r.N*100}%" class="${r.done?'rk-A':'rk-E'}"></i></span><span>${r.done?'完了':`${r.d}/${r.N}`}</span><span>○${m?Math.round(r.o/m*100):0}%</span><small>${r.first?dstr(r.first)+(r.last&&r.last!==r.first?'〜'+dstr(r.last):''):''} ○${r.o} △${r.a} ×${r.x}</small></div>`}).join('')}</div>`}
+function rot(list){if(!list.length)return{done:0,cur:0,n:0};let mn=Infinity;for(const q of list)mn=Math.min(mn,cnt(rec(q.id)));let cur=0;for(const q of list)if(cnt(rec(q.id))>mn)cur++;return{done:mn,cur,n:list.length}}
+function stat(list){let d=0,o=0,a=0,x=0;for(const q of list){const r=rec(q.id);if(r&&r.h){d++;const c=r.h.slice(-1);c==='o'?o++:c==='a'?a++:x++}}return{n:list.length,d,o,a,x}}
+const DAY=864e5;
+function due(r){if(!r||!r.h)return null;const h=r.h,l=h.slice(-1);let iv;if(l==='x')iv=1;else if(l==='a')iv=2;else{let k=0;for(let i=h.length-1;i>=0&&h[i]==='o';i--)k++;iv=[3,7,14,30,60][Math.min(k,5)-1]}return (r.t||0)+iv*DAY}
+const isDue=r=>{const d=due(r);return d!==null&&d<=Date.now()};
+const isPast=q=>/過去問|[（(][ＨＲHR令平]/.test(q.m)||q.x==='■□□';
+const RK=[[90,'S'],[80,'A'],[70,'B'],[60,'C'],[50,'D'],[40,'E'],[20,'F'],[0,'G']];
+const rank=v=>RK.find(([t])=>v>=t)[1];
+function power(list){const L=list.filter(q=>S.imp.includes(q.i));const n=L.length||1;let d=0,o=0,a=0,ok=0,pd=0,po=0;
+for(const q of L){const r=rec(q.id);if(!r||!r.h)continue;d++;const c=r.h.slice(-1);if(c==='o')o++;else if(c==='a')a++;if(!isDue(r))ok++;if(isPast(q)){pd++;if(c==='o')po++}}
+const rr=rot(L);const rv=[0,40,60,80,90,100][Math.min(rr.done,5)]+(rr.done<5?Math.round((rr.cur/(rr.n||1))*([40,20,20,10,10][rr.done]||0)):0);
+const it=[['網羅',d/n*100,'選んだ重要度の問題を1回以上解いた割合'],['正確性',d?o/d*100:0,'前回○（理由まで理解）の割合'],['理解の深さ',(o+a)?o/(o+a)*100:0,'正解のうち△でなく○だった割合'],['定着',d?ok/d*100:0,'復習の期限が切れていない割合'],['回転',rv,'何回転したか'],['過去問力',pd?po/pd*100:0,'過去問で前回○の割合']].map(([k,v,t])=>[k,Math.round(v),t]);
+const tot=Math.round(it.reduce((s,x)=>s+x[1],0)/it.length);return{it,tot}}
+function powerHTML(P,title){return `<div class="g pw"><div class="pwh"><span class="rk rk-${rank(P.tot)}">${rank(P.tot)}</span><div><b>${esc(title)} 総合 ${P.tot}</b><small>能力値（重要度の選択に連動）</small></div></div>${P.it.map(([k,v,t])=>`<div class="pr" title="${esc(t)}"><span class="pk">${k}</span><span class="pb"><i class="rk-${rank(v)}" style="width:${Math.max(v,2)}%"></i></span><span class="rk sm rk-${rank(v)}">${rank(v)}</span><span class="pv">${v}</span></div>`).join('')}</div>`}
+function filt(list){return list.filter(q=>S.imp.includes(q.i)&&(!S.past||isPast(q))&&(S.mode==='all'||(S.mode==='new'&&!rec(q.id)?.h)||(S.mode==='ng'&&/[ax]$/.test(rec(q.id)?.h||''))||(S.mode==='rot'&&cnt(rec(q.id))<=(RM.get(q.id)??0))||(S.mode==='star'&&rec(q.id)?.s)||(S.mode==='due'&&isDue(rec(q.id)))))}
+function hondana(q){if(!HKEY)return null;let ns=[];if(q.s==='財務会計論(理論)'){const m=q.c.match(/^(\d+)/);if(m)ns=HMAP['財務会計論(理論)'][m[1]]||[]}else if(q.s==='監査論'){for(const kw in HMAP['監査論'])if((q.u||'').includes(kw)||q.c.includes(kw))ns=[...new Set([...ns,...HMAP['監査論'][kw]])]}
+return ns.length?ns.map(n=>({n,u:'https://l1nus2910.github.io/eigo-card/hondana/#'+new URLSearchParams({k:HKEY,s:q.s,n:String(n)})})):null}
+// ---- views ----
+let view='home',Qs=[],qi=0,shown=false;const RM=new Map();
+async function home(){view='home';$('#back').hidden=true;$('#bot').hidden=true;$('#ttl').textContent='短答 理論問題集';
+if(S.subj==='prog')return progress();
+const all=await load(S.subj);const m=$('#m');
+const chs=[];const map=new Map();for(const q of all){const k=chKey(q);if(!map.has(k)){map.set(k,[]);chs.push(k)}map.get(k).push(q)}
+RM.clear();for(const k of chs){const L=map.get(k).filter(q=>S.imp.includes(q.i));const rr=rot(L);for(const q of map.get(k))RM.set(q.id,rr.done)}
+const st=stat(all);const fl=filt(all);const sr=rot(all.filter(q=>S.imp.includes(q.i)));
+let h=tabs();
+if(!all.length){m.innerHTML=h+'<div class="g empty">この科目は準備中です。</div>';bind();return}
+h+=`<div class="g sum"><div><b>${st.d}</b><span>解いた / ${st.n}問</span></div><div><b>${st.d?Math.round(st.o/st.d*100):0}%</b><span>前回○の割合</span></div><div><b>${sr.done}回転</b><span>${sr.done+1}回転目 ${sr.cur}/${sr.n}</span></div></div>
+${(()=>{const dl=all.filter(q=>S.imp.includes(q.i)&&isDue(rec(q.id)));return dl.length?`<button class="g duebtn" id="dueb">今日の復習 ${dl.length}問 ▶</button>`:''})()}
+<div class="g filt"><div class="row"><small>重要度</small>${['A','B','C'].map(i=>`<button class="pill" data-i="${i}" aria-pressed="${S.imp.includes(i)}">${i}</button>`).join('')}<button class="pill" data-past aria-pressed="${S.past}">過去問だけ</button></div>
+<div class="row"><small>出題</small>${[['all','全部'],['due','今日の復習'],['rot','今の回転の残り'],['new','未着手'],['ng','前回△×'],['star','★']].map(([k,n])=>`<button class="pill" data-mode="${k}" aria-pressed="${S.mode===k}">${n}</button>`).join('')}</div>
+<div class="row"><small>順番</small>${[['seq','教材順'],['rnd','ランダム']].map(([k,n])=>`<button class="pill" data-ord="${k}" aria-pressed="${S.order===k}">${n}</button>`).join('')}</div></div>
+<div class="st">${esc(GT?syncNote:'この端末だけに記録中（進捗タブで同期を設定）')}</div>`;
+h+=chs.map(k=>{const L=map.get(k),s=stat(L),f=filt(L),rr=rot(L.filter(q=>S.imp.includes(q.i)));const op=S.open[k];
+const subs=[];const sm=new Map();for(const q of L){const sk=subKey(q);if(!sm.has(sk)){sm.set(sk,[]);subs.push(sk)}sm.get(sk).push(q)}
+const hb=hondana(L[0]);
+return `<section class="g ch"><button class="chh" data-ch="${esc(k)}"><span class="t">${(()=>{const P=power(L);return `<span class="rk sm rk-${rank(P.tot)}">${rank(P.tot)}</span> `})()}${esc(L[0].v?L[0].v+' ':'')}${esc(L[0].c)}</span><span class="c">${rr.done}回転済・${rr.done+1}回転目 ${rr.cur}/${rr.n}問</span></button>
+<div class="bar"><i class="o" style="width:${s.n?s.o/s.n*100:0}%"></i><i class="a" style="width:${s.n?s.a/s.n*100:0}%"></i><i class="x" style="width:${s.n?s.x/s.n*100:0}%"></i></div><div class="cc">問題数 ${f.length}問（○${s.o} △${s.a} ×${s.x}）</div>
+${op?`<div class="go"><button class="pill" data-start="${esc(k)}" ${f.length?'':'disabled'}>この章を解く（${f.length}問）</button></div>
+${subs.length>1||subs[0]?`<div class="subs">${subs.map(sk=>{const SL=sm.get(sk),ff=filt(SL),ss=stat(SL);return `<button class="sub" data-start="${esc(k)}" data-sub="${esc(sk)}" ${ff.length?'':'disabled'}><span class="t">${esc(sk||'（見出しなし）')}</span><span class="c">問題数${ff.length}問</span></button>`}).join('')}</div>`:''}
+${powerHTML(power(L),'この章')}<div class="rt-h" style="margin:0 14px">この章の回転の記録</div><div style="margin:0 14px 10px">${rotHTML(L)}</div>${hb?hb.map(x=>`<a class="lnk" href="${esc(x.u)}" target="_blank" rel="noopener">📚 本棚のまとめ 第${x.n}回</a>`).join(''):''}`:''}</section>`}).join('');
+m.innerHTML=h;bind();
+function bind(){m.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{S.subj=b.dataset.s;save();home()});
+m.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=b.dataset.i;S.imp=S.imp.includes(i)?S.imp.filter(x=>x!==i):[...S.imp,i].sort();save();home()});
+m.querySelectorAll('[data-past]').forEach(b=>b.onclick=()=>{S.past=!S.past;save();home()});
+m.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.mode;save();home()});
+m.querySelectorAll('[data-ord]').forEach(b=>b.onclick=()=>{S.order=b.dataset.ord;save();home()});
+m.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{const k=b.dataset.ch;S.open[k]=!S.open[k];save();home()});
+const db_=m.querySelector('#dueb');if(db_)db_.onclick=()=>start(all.filter(q=>S.imp.includes(q.i)&&isDue(rec(q.id))),true);
+m.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{const k=b.dataset.start,sub=b.dataset.sub;let L=filt(map.get(k));if(sub!==undefined)L=L.filter(q=>subKey(q)===sub);start(L)})}}
+function tabs(){return `<div class="tabs g">${[...SUBJ,['prog','進捗']].map(([k,n])=>`<button data-s="${k}" aria-pressed="${k===S.subj}">${n}</button>`).join('')}</div>`}
+async function progress(){view='prog';$('#back').hidden=true;$('#bot').hidden=true;$('#ttl').textContent='短答 理論問題集';const m=$('#m');m.innerHTML=tabs()+'<p class="empty">集計中…</p>';const ds=await Promise.all(SUBJ.map(([k])=>load(k)));
+let h=tabs();let T={n:0,d:0};
+const rows=SUBJ.map(([k,nm],i)=>{const all=ds[i];const L=all.filter(q=>S.imp.includes(q.i));const P=power(all),st=stat(L),rr=rot(L);const du=L.filter(q=>isDue(rec(q.id))).length;T.n+=L.length;T.d+=st.d;
+const byI=['A','B','C'].map(x=>{const LL=all.filter(q=>q.i===x),ss=stat(LL);return `<span class="tag ${x}">${x} ${ss.d}/${LL.length}</span>`}).join('');
+return `<section class="g pg"><div class="pwh"><span class="rk rk-${rank(P.tot)}">${rank(P.tot)}</span><div><b>${nm}　総合 ${P.tot}</b><small>${rr.done}回転済・${rr.done+1}回転目 ${rr.cur}/${rr.n}問　今日の復習 ${du}問</small></div></div>
+<div class="bar big"><i class="o" style="width:${L.length?st.o/L.length*100:0}%"></i><i class="a" style="width:${L.length?st.a/L.length*100:0}%"></i><i class="x" style="width:${L.length?st.x/L.length*100:0}%"></i></div>
+<div class="cc">解いた ${st.d}/${L.length}問（${L.length?Math.round(st.d/L.length*100):0}%）　○${st.o} △${st.a} ×${st.x}</div><div class="tags">${byI}</div>
+${P.it.map(([k,v])=>`<div class="pr"><span class="pk">${k}</span><span class="pb"><i class="rk-${rank(v)}" style="width:${Math.max(v,2)}%"></i></span><span class="rk sm rk-${rank(v)}">${rank(v)}</span><span class="pv">${v}</span></div>`).join('')}
+<div class="rt-h">回転の記録</div>${rotHTML(all)}<button class="pill" data-s="${k}">${nm}を開く</button></section>`});
+const PV=SUBJ.map(([k],i)=>power(ds[i]));
+h+=`<div class="g sum"><div><b>${T.d}</b><span>解いた / ${T.n}問</span></div><div><b>${T.n?Math.round(T.d/T.n*100):0}%</b><span>全体の網羅</span></div><div><b>${S.imp.join('')}</b><span>対象の重要度</span></div></div>`+radar(PV)+rows.join('');
+m.innerHTML=h+syncPanel();bindSync(m);m.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{S.subj=b.dataset.s;save();home()})}
+function radar(PV){const W=320,c=W/2,R=110,ang=i=>-Math.PI/2+i*Math.PI/2;const pt=(i,v)=>[c+Math.cos(ang(i))*R*v/100,c+Math.sin(ang(i))*R*v/100];
+const poly=(vals)=>vals.map((v,i)=>pt(i,v).map(n=>n.toFixed(1)).join(',')).join(' ');
+const grid=[20,40,60,80,100].map(g=>`<polygon points="${poly([g,g,g,g])}" class="rg"/>`).join('');
+const axes=SUBJ.map((x,i)=>{const [x1,y1]=pt(i,100),[lx,ly]=pt(i,122);return `<line x1="${c}" y1="${c}" x2="${x1}" y2="${y1}" class="rg"/><text x="${lx}" y="${ly}" class="rl" text-anchor="middle" dominant-baseline="middle">${x[1]} ${rank(PV[i].tot)}</text>`}).join('');
+const cov=PV.map(p=>p.it[0][1]),tot=PV.map(p=>p.tot);
+return `<div class="g rad"><svg viewBox="-30 -10 380 340" role="img" aria-label="科目別の総合値">${grid}${axes}<polygon points="${poly(cov)}" class="rc"/><polygon points="${poly(tot)}" class="rt"/>${tot.map((v,i)=>{const [x,y]=pt(i,v);return `<circle cx="${x}" cy="${y}" r="4" class="rp"/>`}).join('')}</svg>
+<div class="lg"><span><i class="lt"></i>総合</span><span><i class="lc"></i>網羅（解いた割合）</span></div></div>`}
+let REV=false;function start(L,rev){REV=!!rev||S.mode==='due';Qs=S.order==='rnd'?L.slice().sort(()=>Math.random()-.5):L;qi=0;quiz()}
+function quiz(){view='quiz';shown=false;const q=Qs[qi];if(!q)return home();$('#back').hidden=false;scrollTo(0,0);
+const r=rec(q.id)||{};const tf=q.a==='正しい'||q.a==='誤り';
+$('#ttl').textContent=`${qi+1} / ${Qs.length}`;
+$('#m').innerHTML=`<div class="g q"><div class="loc">${esc([q.v&&q.s+q.v,q.c,q.u,q.sec].filter(Boolean).join(' › '))}</div>
+<div class="tags"><span class="tag ${esc(q.i)}">重要度${esc(q.i)}</span><span class="tag">問題${esc(q.n)}</span>${cnt(r)?`<span class="tag">${cnt(r)}回解いた</span>`:''}${q.m?`<span class="tag">${esc(q.m)}</span>`:''}${r.h?`<span class="tag hist">${[...r.h.slice(-6)].map(c=>`<span class="${c}">${c==='o'?'○':c==='a'?'△':'×'}</span>`).join('')}</span>`:''}</div>
+<div class="qt">${esc(q.q)}</div>
+<div class="ans" id="ab">${tf?`<button class="t" data-a="正しい">○ 正しい</button><button class="f" data-a="誤り">× 誤り</button>`:`<button class="r" data-a="">答えを見る</button>`}</div></div><div id="rs"></div>`;
+$('#m').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>answer(b.dataset.a));
+nav()}
+function answer(a){if(shown)return;shown=true;const q=Qs[qi];const tf=q.a==='正しい'||q.a==='誤り';const ok=tf?a===q.a:null;
+if(tf)mark(ok?'o':'x');
+$('#ab').hidden=true;const hb=hondana(q);
+$('#rs').innerHTML=`<div class="g res ${ok===true?'ok':ok===false?'ng':''}"><h2>${ok===true?'正解':ok===false?'不正解':'解答'}</h2>
+<div class="key">答え：${esc(q.a||'（解説を確認）')}</div>${q.r?`<div class="ref">${esc(q.r)}</div>`:''}
+${q.e?`<div class="exp">${esc(q.e)}</div>`:''}
+${q.chk?`<div class="note">※ この解説は画像から文字に起こした部分を確認中です。気になるときは「原本」で確認してください。</div>`:''}
+${q.tp?`<div class="tp">📖 ${esc(q.tp)}</div>`:''}${q.ai?`<details class="ai"><summary>補足（AI作成・テキスト根拠つき）</summary><div>${esc(q.ai)}</div></details>`:''}
+<div class="self"><small>${tf?(ok?'自己評価（理由まで言えた？）':'記録：×'):'自己評価'}</small>${['o','a','x'].map(c=>`<button class="pill sf ${c}" data-self="${c}" aria-pressed="${tf&&((ok&&c==='o')||(!ok&&c==='x'))}">${c==='o'?'○ 理解':c==='a'?'△ あいまい':'× 間違い'}</button>`).join('')}</div>
+<div class="tools">${q.ap&&q.aps?.length&&q.id.split('-')[0]!=='4074'?`<button class="pill" id="og">原本を見る</button>`:''}<button class="pill" id="star" aria-pressed="${!!rec(q.id)?.s}">★ あとで</button><button class="pill" id="ask" aria-pressed="${!!rec(q.id)?.f}">🙋 補足がほしい</button>${hb?hb.map(x=>`<a class="pill" style="text-decoration:none" href="${esc(x.u)}" target="_blank" rel="noopener">本棚 第${x.n}回</a>`).join(''):''}</div>
+<div id="oi"></div></div>`;
+let marked=tf;$('#rs').querySelectorAll('[data-self]').forEach(b=>b.onclick=()=>{const c=b.dataset.self;if(marked)setLast(c);else{mark(c);marked=true}$('#rs').querySelectorAll('[data-self]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+const og=$('#og');if(og)og.onclick=async()=>{const b=q.id.split('-')[0];og.textContent='読み込み中…';try{const m=await pimg(b);$('#oi').innerHTML=q.aps.map(p=>m[p]?`<div class="orig"><img alt="原本 ${p}ページ" src="data:image/png;base64,${m[p]}"></div>`:'').join('');og.remove()}catch(e){og.textContent='原本を読み込めませんでした（もう一度タップ）'}};
+$('#ask').onclick=e=>{const r={...(rec(q.id)||{})};r.f=r.f?0:1;put(q.id,r);e.target.setAttribute('aria-pressed',!!r.f)};
+$('#star').onclick=e=>{const r={...(rec(q.id)||{})};r.s=r.s?0:1;put(q.id,r);e.target.setAttribute('aria-pressed',!!r.s)};
+nav();$('#rs').scrollIntoView({behavior:'smooth',block:'start'})}
+const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/DAY);
+function mark(c){const q=Qs[qi];const r={...(rec(q.id)||{})};if(!REV){r.rh=rhist(r)+c;r.rd=[...(r.rd||[]),today()];r.c=cnt(r)+1}r.h=((r.h||'')+c).slice(-10);r.t=Date.now();put(q.id,r)}
+function setLast(c){const q=Qs[qi];const r={...(rec(q.id)||{})};r.h=(r.h||'').slice(0,-1)+c;if(!REV&&r.rh)r.rh=r.rh.slice(0,-1)+c;r.t=Date.now();put(q.id,r)}
+
+function nav(){const b=$('#bot');b.hidden=false;b.innerHTML=`<button class="pill" id="pv" ${qi?'':'disabled'}>← 前</button><button class="pill" id="nx" aria-pressed="${shown}">${qi+1<Qs.length?'次へ →':'おわり'}</button>`;
+$('#pv').onclick=()=>{qi--;quiz()};$('#nx').onclick=()=>{qi++;qi<Qs.length?quiz():home()}}
+$('#back').onclick=()=>home();
+addEventListener('keydown',e=>{if(view!=='quiz')return;if(e.key==='ArrowRight')$('#nx')?.click();if(e.key==='ArrowLeft')$('#pv')?.click();if(!shown&&(e.key==='o'||e.key==='1'))answer('正しい');if(!shown&&(e.key==='x'||e.key==='2'))answer('誤り')});
+home();
+}
+const PI={};function pimg(b){return PI[b]||(PI[b]=__dec('d/p'+b+'.bin').catch(e=>{delete PI[b];throw e}))}
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
+</body>
+</html>
