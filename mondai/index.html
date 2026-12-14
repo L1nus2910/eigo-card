@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>短答 理論問題集</title>
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="../icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="../icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex">
 <meta name="claude:search" content="公認会計士短答式の理論科目の問題集を、教材の問題文と解説のままスマホで解くための個人用アプリ。科目・章・重要度で絞り込み、正しい／誤りで答えて記録が残る。淡いガラス風のカードに問題が1問ずつ表示される一問一答形式のドリル。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700&display=swap" rel="stylesheet">
@@ -97,7 +97,7 @@ let HKEY='';const KS='cpaeng-key';const u8=x=>Uint8Array.from(atob(x),c=>c.charC
 const hp=()=>new URLSearchParams(location.hash.slice(1));
 async function getKey(){if(CK)return CK;let raw=hp().get('k');if(raw){raw=raw.replace(/-/g,'+').replace(/_/g,'/');raw+='='.repeat((4-raw.length%4)%4)}else{try{raw=localStorage.getItem(KS)}catch(e){}}
 if(!raw)throw new Error('nokey');CK=await crypto.subtle.importKey('raw',u8(raw),'AES-GCM',false,['decrypt']);try{localStorage.setItem(KS,raw)}catch(e){}
-HKEY=raw.replace(/[+]/g,'-').replace(/[/]/g,'_').replace(/=+$/,'');const p=hp();if(!p.get('k')){p.set('k',HKEY);history.replaceState(null,'','#'+p.toString())}return CK}
+HKEY=raw.replace(/[+]/g,'-').replace(/[/]/g,'_').replace(/=+$/,'');const p=hp();let gt=null;try{gt=localStorage.getItem('tq-gt')}catch(e){}if(!p.get('k')||(gt&&!p.get('g'))){p.set('k',HKEY);if(gt)p.set('g',gt);history.replaceState(null,'','#'+p.toString())}return CK}
 async function dec(path){const k=await getKey();const r=await fetch(path);if(!r.ok)throw new Error('fetch');const b=new Uint8Array(await r.arrayBuffer());return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))))}window.__dec=dec;
 const HMAP=JSON.parse(document.getElementById('hmap').textContent);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
